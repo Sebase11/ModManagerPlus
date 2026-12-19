@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModManagerPlus/Localization/UiText.cs" Link="UiText.cs" />
+    <Compile Include="../../ModManagerPlus/Localization/GameLocalization.cs" Link="GameLocalization.cs" />
+    <Compile Include="../../ModManagerPlus/Models/SteamTag.cs" Link="SteamTag.cs" />
+    <Compile Include="../../ModManagerPlus/Models/ModFilter.cs" Link="ModFilter.cs" />
+    <Compile Include="../../ModManagerPlus/Models/EnrichedDirectory.cs" Link="EnrichedDirectory.cs" />
+    <EmbeddedResource Include="../../ModManagerPlus/language_en/ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildToolsPath)\Roslyn\bincore\Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildToolsPath)\Roslyn\bincore\Microsoft.CodeAnalysis.CSharp.dll" />
+  </ItemGroup>
+</Project>

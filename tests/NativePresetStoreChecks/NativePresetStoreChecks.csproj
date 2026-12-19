@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModManagerPlus/Localization/UiText.cs" Link="UiText.cs" />
+    <Compile Include="../../ModManagerPlus/Core/ModConfig.cs" Link="ModConfig.cs" />
+    <EmbeddedResource Include="../../ModManagerPlus/language_en/ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetModels.cs" Link="PresetModels.cs" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetIniCodec.cs" Link="PresetIniCodec.cs" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetManager.cs" Link="PresetManager.cs" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetMigration.cs" Link="PresetMigration.cs" />
+    <Compile Include="../../ModManagerPlus/Services/ModDirectoryRules.cs" Link="ModDirectoryRules.cs" />
+    <Compile Include="../../ModManagerPlus/Services/LoadOrderService.cs" Link="LoadOrderService.cs" />
+    <Compile Include="../../ModManagerPlus/Services/ModActivationService.cs" Link="ModActivationService.cs" />
+    <Compile Include="../../ModManagerPlus/Services/ModCatalog.cs" Link="ModCatalog.cs" />
+    <Compile Include="../../ModManagerPlus/Models/ModFilter.cs" Link="ModFilter.cs" />
+    <Compile Include="../../ModManagerPlus/Models/EnrichedDirectory.cs" Link="EnrichedDirectory.cs" />
+  </ItemGroup>
+</Project>

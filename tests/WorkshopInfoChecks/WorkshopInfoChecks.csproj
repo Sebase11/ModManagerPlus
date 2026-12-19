@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModManagerPlus/Localization/UiText.cs" Link="UiText.cs" />
+    <EmbeddedResource Include="../../ModManagerPlus/language_en/ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetModels.cs" Link="PresetModels.cs" />
+    <Compile Include="../../ModManagerPlus/Presets/PresetIniCodec.cs" Link="PresetIniCodec.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/BBCode/SteamBbCode.cs" Link="SteamBbCode.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Images/DescriptionMedia.cs" Link="DescriptionMedia.cs" />
+    <Compile Include="../../ModManagerPlus/UI/ListView/CompactViewLayout.cs" Link="CompactViewLayout.cs" />
+    <Compile Include="../../ModManagerPlus/Models/CompactModSelection.cs" Link="CompactModSelection.cs" />
+    <Compile Include="../../ModManagerPlus/UI/Controls/ViewModeIcons.cs" Link="ViewModeIcons.cs" />
+    <EmbeddedResource Include="../../ModManagerPlus/Assets/view-*.svg" LogicalName="ModManagerPlus.Assets.%(Filename)%(Extension)" />
+    <Compile Include="../../ModManagerPlus/Workshop/Images/UiImagePixels.cs" Link="UiImagePixels.cs" />
+    <Compile Include="../../ModManagerPlus/Services/LoadOrderInput.cs" Link="LoadOrderInput.cs" />
+    <Compile Include="../../ModManagerPlus/Services/LoadOrderChanges.cs" Link="LoadOrderChanges.cs" />
+    <Compile Include="../../ModManagerPlus/Core/ModLocationResolver.cs" Link="ModLocationResolver.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Images/ThumbnailStorage.cs" Link="ThumbnailStorage.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/SteamDetailsQuery.cs" Link="SteamDetailsQuery.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Dependencies/SteamDependencyDownloader.cs" Link="SteamDependencyDownloader.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Dependencies/DependencyDownloadModels.cs" Link="DependencyDownloadModels.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/WorkshopInfoModels.cs" Link="WorkshopInfoModels.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Images/WorkshopImageHeader.cs" Link="WorkshopImageHeader.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Contributors/WorkshopContributors.cs" Link="WorkshopContributors.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Contributors/WorkshopAvatarPixels.cs" Link="WorkshopAvatarPixels.cs" />
+    <Compile Include="../../ModManagerPlus/Workshop/Images/WorkshopMediaCache.cs" Link="WorkshopMediaCache.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- Do not embed a developer-specific PDB path in the Workshop DLL. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PathMap>$(MSBuildProjectDirectory)=/_/ModManagerPlus</PathMap>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateRepositoryUrlAttribute>false</GenerateRepositoryUrlAttribute>
+  </PropertyGroup>
+
+  <Import Project="Local.props" Condition="Exists('Local.props')" />
+  <PropertyGroup>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(SeaPowerDir)\Sea Power_Data\Managed</GameManagedDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(SeaPowerDir)\BepInEx\core</BepInExCoreDir>
+    <AnchorChainDll Condition="'$(AnchorChainDll)' == ''">$(SeaPowerDir)\Sea Power_Data\StreamingAssets\SeaPowerModdingBridge\AnchorChain.dll</AnchorChainDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="language_en\ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
+    <None Update="language_*\ui.ini" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Assets\ac-chain-logo-red-cropped.png" LogicalName="ModManagerPlus.Assets.AnchorChainLogo.png" />
+    <EmbeddedResource Include="Assets\view-*.svg" LogicalName="ModManagerPlus.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(BepInExCoreDir)\0Harmony.dll" Private="false" />
+    <Reference Include="AnchorChain" HintPath="$(AnchorChainDll)" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(BepInExCoreDir)\BepInEx.dll" Private="false" />
+    <Reference Include="com.rlabrecque.steamworks.net" HintPath="$(GameManagedDir)\com.rlabrecque.steamworks.net.dll" Private="false" />
+    <Reference Include="Noesis.NoesisGUI" HintPath="$(GameManagedDir)\Noesis.NoesisGUI.dll" Private="false" />
+    <Reference Include="Seapower-Scripts" HintPath="$(GameManagedDir)\Seapower-Scripts.dll" Private="false" />
+    <Reference Include="UniRx" HintPath="$(GameManagedDir)\UniRx.dll" Private="false" />
+    <Reference Include="Unity.Jobs" HintPath="$(GameManagedDir)\Unity.Jobs.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManagedDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HintPath="$(GameManagedDir)\UnityEngine.AssetBundleModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameManagedDir)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(GameManagedDir)\UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestModule" HintPath="$(GameManagedDir)\UnityEngine.UnityWebRequestModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestTextureModule" HintPath="$(GameManagedDir)\UnityEngine.UnityWebRequestTextureModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule" HintPath="$(GameManagedDir)\UnityEngine.UnityWebRequestWWWModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')"
+           Text="Missing reference: %(Reference.HintPath). Set SeaPowerDir or override paths as described in README.md." />
+  </Target>
+
+  <!-- Local deployment is never part of a public checkout. -->
+  <Import Project="Local.targets" Condition="Exists('Local.targets') and '$(RunLocalTargets)' == 'true'" />
+</Project>
