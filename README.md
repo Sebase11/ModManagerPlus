@@ -40,6 +40,6 @@ a running game, a Steam login or write access to the game directory.
 - [Plugin entry point](ModManagerPlus/Core/Plugin.cs) and [Harmony patches](ModManagerPlus/Patches)
 - [Menu controller](ModManagerPlus/UI/ModMenuController.cs), [views and windows](ModManagerPlus/UI)
 - [Load order and activation](ModManagerPlus/Services), [native profiles and INI exchange](ModManagerPlus/Presets)
-- [Workshop integration](ModManagerPlus/Workshop), [localization](ModManagerPlus/Localization) and [feature notes](docs)
+- [Workshop integration](ModManagerPlus/Workshop) and [localization](ModManagerPlus/Localization)
 
 No open-source license is granted by this repository.
