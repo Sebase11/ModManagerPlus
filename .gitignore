@@ -25,8 +25,9 @@ Local.targets
 *.pfx
 *.snk
 
-# Local game state is not source. Only track the UI catalogues.
+# Keep only the mod manifest and UI catalogues, not local game state.
 *.ini
+!/ModManagerPlus/_info.ini
 !/ModManagerPlus/language_*/ui.ini
 **/mod_presets/
 **/preset_exports/

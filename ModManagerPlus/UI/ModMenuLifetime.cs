@@ -64,6 +64,15 @@ namespace ModManagerPlus
             RefreshCards();
         }
 
+        internal void Shutdown()
+        {
+            _view.Loaded -= OnMenuReloaded;
+            _view.Reloaded -= OnMenuReloaded;
+            DetachMenu();
+            if (_toggleButton?.Parent is Grid panel) panel.Children.Remove(_toggleButton);
+            if (_customPane != null && ReferenceEquals(_view.Content, _customPane)) _view.Content = _originalContent;
+        }
+
         private void DetachMenu()
         {
             if (!_attached) return;

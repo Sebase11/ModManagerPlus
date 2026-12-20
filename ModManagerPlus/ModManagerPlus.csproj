@@ -21,19 +21,17 @@
   <PropertyGroup>
     <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(SeaPowerDir)\Sea Power_Data\Managed</GameManagedDir>
     <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(SeaPowerDir)\BepInEx\core</BepInExCoreDir>
-    <AnchorChainDll Condition="'$(AnchorChainDll)' == ''">$(SeaPowerDir)\Sea Power_Data\StreamingAssets\SeaPowerModdingBridge\AnchorChain.dll</AnchorChainDll>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="language_en\ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
-    <None Update="language_*\ui.ini" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="_info.ini;language_*\ui.ini" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="Assets\ac-chain-logo-red-cropped.png" LogicalName="ModManagerPlus.Assets.AnchorChainLogo.png" />
     <EmbeddedResource Include="Assets\view-*.svg" LogicalName="ModManagerPlus.Assets.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="0Harmony" HintPath="$(BepInExCoreDir)\0Harmony.dll" Private="false" />
-    <Reference Include="AnchorChain" HintPath="$(AnchorChainDll)" Private="false" />
     <Reference Include="BepInEx" HintPath="$(BepInExCoreDir)\BepInEx.dll" Private="false" />
     <Reference Include="com.rlabrecque.steamworks.net" HintPath="$(GameManagedDir)\com.rlabrecque.steamworks.net.dll" Private="false" />
     <Reference Include="Noesis.NoesisGUI" HintPath="$(GameManagedDir)\Noesis.NoesisGUI.dll" Private="false" />

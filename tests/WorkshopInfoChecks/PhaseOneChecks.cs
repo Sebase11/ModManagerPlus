@@ -3,6 +3,13 @@ using ModManagerPlus;
 
 internal static class PhaseOneChecks
 {
+    private static class FakeKeel
+    {
+        public static string? Source { get; set; }
+        public static string? SourceOf(System.Reflection.Assembly plugin) =>
+            plugin == typeof(PhaseOneChecks).Assembly ? Source : null;
+    }
+
     public static void Run(Action<bool, string> check)
     {
         var changes = new LoadOrderChanges<string>();
@@ -38,6 +45,14 @@ internal static class PhaseOneChecks
         string steam = Path.Combine(root, "OtherLibrary", "941");
         string[] roots = [local, root, steam];
         string? Owner(string path) => ModLocationResolver.FindOwner(path, roots, x => x);
+        var plugin = typeof(PhaseOneChecks).Assembly;
+        check(ModLocationResolver.ResolvePluginPath(plugin, null) == plugin.Location, "No Keel API: ordinary DLL path");
+        check(ModLocationResolver.ResolvePluginPath(plugin, typeof(FakeKeel)) == plugin.Location, "Unmodified Keel DLL");
+        FakeKeel.Source = Path.Combine(steam, "ModManagerPlus.dll");
+        check(Owner(ModLocationResolver.ResolvePluginPath(plugin, typeof(FakeKeel))) == steam, "Keel prepared copy uses published Workshop folder");
+        FakeKeel.Source = "relative.dll";
+        check(ModLocationResolver.ResolvePluginPath(plugin, typeof(FakeKeel)) == plugin.Location, "Reject relative prepared paths");
+        FakeKeel.Source = null;
         check(Owner(Path.Combine(steam, "bin", "plugin.dll")) == steam, "Nested Workshop assembly under arbitrary library");
         check(Owner(Path.Combine(local, "plugins", "..", "mm.dll")) == local, "Canonical local path chooses most specific owner");
         check(Owner(Path.Combine(local + "Extra", "plugin.dll")) == root, "Folder boundary, not a string prefix");

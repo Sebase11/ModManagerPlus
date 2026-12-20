@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using UnityEngine;
 using static ModManagerPlus.ModDirectoryRules;
@@ -18,7 +17,7 @@ namespace ModManagerPlus
         public static string LastError { get; private set; } = string.Empty;
         public static string SettingsPath => Path.Combine(Application.persistentDataPath, "usersettings.ini");
         public static string PresetsFolder => Application.persistentDataPath;
-        private static string ModFolder => Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+        private static string ModFolder => ModLocationResolver.PluginFolder;
         public static string ExchangeFolder => Path.Combine(ModFolder, "preset_exports");
         private static bool _backedUp;
         public static bool Matches(PresetModEntry mod, SearchDirectory dir) => mod.IsSteam == dir.IsSteam &&

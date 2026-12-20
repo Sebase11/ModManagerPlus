@@ -10,6 +10,15 @@ namespace ModManagerPlus
     [HarmonyPatch(typeof(ModMenuView), "InitializeComponent")]
     internal static class ModMenuPatch
     {
+        private static WeakReference<ModMenuController>? _menu;
+
+        internal static void Shutdown()
+        {
+            if (ModMenuView.Instance is ModMenuView view) view.Loaded -= OnModMenuLoaded;
+            if (_menu != null && _menu.TryGetTarget(out var menu)) menu.Shutdown();
+            _menu = null;
+        }
+
         [HarmonyPostfix]
         static void Postfix(ModMenuView __instance)
         {
@@ -30,7 +39,12 @@ namespace ModManagerPlus
                     menuPageFE.Margin = new Thickness(cur.Left, cur.Top, gap, cur.Bottom);
                 }
 
-                new ModMenuController(view, vm, ModManagerPlus.assets);
+                // Keel may start us after the initial RefreshSearchDirectories.
+                // Load the UI resources only when a menu actually needs them.
+                ModManagerPlus.LoadOptions();
+                if (!ModManagerPlus.assetsLoaded)
+                    ModManagerPlus.assetsLoaded = AssetCatalog.TryLoadUiImages(ModManagerPlus.assets);
+                _menu = new WeakReference<ModMenuController>(new ModMenuController(view, vm, ModManagerPlus.assets));
 
                 Debug.Log("[ModManagerPlus] ModMenuController attached (Background untouched).");
             }

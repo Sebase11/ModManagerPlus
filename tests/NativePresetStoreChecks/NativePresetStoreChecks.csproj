@@ -6,6 +6,7 @@
   <ItemGroup>
     <Compile Include="../../ModManagerPlus/Localization/UiText.cs" Link="UiText.cs" />
     <Compile Include="../../ModManagerPlus/Core/ModConfig.cs" Link="ModConfig.cs" />
+    <Compile Include="../../ModManagerPlus/Core/ModLocationResolver.cs" Link="ModLocationResolver.cs" />
     <EmbeddedResource Include="../../ModManagerPlus/language_en/ui.ini" LogicalName="ModManagerPlus.Localization.English.ini" />
     <Compile Include="../../ModManagerPlus/Presets/PresetModels.cs" Link="PresetModels.cs" />
     <Compile Include="../../ModManagerPlus/Presets/PresetIniCodec.cs" Link="PresetIniCodec.cs" />

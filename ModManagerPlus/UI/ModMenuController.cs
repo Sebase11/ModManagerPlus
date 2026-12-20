@@ -16,6 +16,8 @@ namespace ModManagerPlus
         private readonly ModMenuView _view;
         private readonly ModMenuViewModel _vm;
         private readonly object _originalContent;
+        private Button? _toggleButton;
+        private bool _hasNativeDialogs;
         private UIElement _customPane = null!;
         private readonly IReadOnlyDictionary<string, object> assets;
 
@@ -51,7 +53,7 @@ namespace ModManagerPlus
             }
             catch
             {
-                DetachMenu();
+                Shutdown();
                 throw;
             }
         }
@@ -93,6 +95,7 @@ namespace ModManagerPlus
             btn.VerticalAlignment = VerticalAlignment.Top;
             btn.Click += (s, e) => SwitchTo(true);
             rootGrid.Children.Add(btn);
+            _toggleButton = btn;
         }
 
         private UIElement BuildCustomPane()
@@ -106,6 +109,19 @@ namespace ModManagerPlus
             _switcher = new ModViewSwitcher(SetCompactView);
             SetCompactView(ModConfiguration.PreferListView);
             MenuFooter.Build(content, _vm, _switcher.Build(_compactViewEnabled), AcceptChanges, TogglePresets, OpenCreateMod);
+            // The native page normally presents WindowHost.Windows. Its content is
+            // detached in custom view, so reuse its templates with the same source.
+            if (_originalContent is MenuPage { Overlay: ItemsControl native } && native.ItemsSource != null)
+            {
+                var windows = new ItemsControl
+                {
+                    ItemsPanel = native.ItemsPanel,
+                    ItemTemplate = native.ItemTemplate,
+                    ItemsSource = native.ItemsSource
+                };
+                root.Children.Add(windows);
+                _hasNativeDialogs = true;
+            }
             return root;
         }
 
@@ -214,23 +230,21 @@ namespace ModManagerPlus
             try
             {
                 FlushPendingOrder();
-                SetPluginState(ModManagerPlus.alwaysActive);
-                Singleton<FileManager>.Instance.SaveDirectories(_vm.Directories);
-                Singleton<FileManager>.Instance.RefreshSearchDirectories();
-                IniHandler.invalidateCache();
-                IniHandler.invalidateModifierRegistry();
-                UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+                if (ModManagerPlus.alwaysActive)
+                {
+                    SearchDirectory? owner = ModManagerPlus.FindRunningMod(_vm.Directories);
+                    if (owner != null && IsLoadOrderEntry(owner)) owner.IsChecked = true;
+                }
+
+                // Keel hooks this dialog's Reload and Restart actions. A direct
+                // scene reload bypasses its code-mod lifecycle.
+                if (!_hasNativeDialogs) SwitchTo(false);
+                _vm.WriteLoadOrderCommand.Execute(null);
             }
             catch (Exception ex)
             {
                 Debug.LogError("[ModManagerPlus] Accept failed: " + ex);
             }
-        }
-
-        private void SetPluginState(bool active)
-        {
-            SearchDirectory? owner = ModManagerPlus.FindRunningMod(_vm.Directories);
-            if (owner != null && IsLoadOrderEntry(owner)) owner.IsChecked = active;
         }
 
         private void OpenCreateMod()

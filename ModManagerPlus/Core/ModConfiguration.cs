@@ -1,6 +1,5 @@
 using SeaPower;
 using System;
-using System.IO;
 using UnityEngine;
 
 namespace ModManagerPlus
@@ -11,17 +10,14 @@ namespace ModManagerPlus
 
         internal static void Load()
         {
+            ModManagerPlus.alwaysActive = false;
+            PreferListView = false;
             try
             {
                 IniHandler? iniHandler = OpenOptions(create: false);
                 if (iniHandler == null) return;
 
                 ModManagerPlus.alwaysActive = iniHandler.readValue("config", "alwaysEnabled", false, true);
-                ModManagerPlus.autoIgnoreCompatibilityWarnings = iniHandler.readValue(
-                    "config",
-                    "autoIgnoreCompatibilityWarnings",
-                    false,
-                    true);
                 PreferListView = iniHandler.readValue("config", "listView", false, performLogging: false);
             }
             catch (Exception ex)
@@ -32,7 +28,7 @@ namespace ModManagerPlus
 
         // Bind options to the running copy, whether local or Workshop-installed.
         private static IniHandler? OpenOptions(bool create) =>
-            ModConfig.Open(Path.GetDirectoryName(typeof(ModManagerPlus).Assembly.Location), create);
+            ModConfig.Open(ModLocationResolver.PluginFolder, create);
 
         internal static void SaveOption(string key, bool value)
         {

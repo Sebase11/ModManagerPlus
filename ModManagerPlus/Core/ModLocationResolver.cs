@@ -1,13 +1,35 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 
 namespace ModManagerPlus
 {
-    // Anchor Chain can load a DLL from a subfolder. Match the directory that
-    // Sea Power actually registered, not a display name or a Steam library path.
+    // Keep mod-owned files beside the published DLL, even if a Keel compatibility
+    // pack loaded a prepared copy from its cache.
     internal static class ModLocationResolver
     {
+        internal static string PluginPath { get; } = ResolvePluginPath(
+            typeof(ModLocationResolver).Assembly, Type.GetType("SeaPowerKeel.Keel, SeaPowerKeel"));
+
+        internal static string PluginFolder => Path.GetDirectoryName(PluginPath)
+            ?? throw new InvalidOperationException("The ModManager+ plugin has no parent directory.");
+
+        internal static string ResolvePluginPath(Assembly plugin, Type? keel)
+        {
+            var sourceOf = keel?.GetMethod("SourceOf", BindingFlags.Public | BindingFlags.Static,
+                null, new[] { typeof(Assembly) }, null);
+            try
+            {
+                string? source = sourceOf?.Invoke(null, new object[] { plugin }) as string;
+                return CanonicalPath(source) ?? plugin.Location;
+            }
+            catch (TargetInvocationException)
+            {
+                return plugin.Location;
+            }
+        }
+
         public static T? FindOwner<T>(string? assemblyPath, IEnumerable<T> directories,
             Func<T, string?> rootOf) where T : class
         {

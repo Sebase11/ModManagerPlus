@@ -26,7 +26,8 @@ namespace ModManagerPlus
         {
             badge.Visibility = directory.IsDllMod ? Visibility.Visible : Visibility.Collapsed;
             if (!directory.IsDllMod) return;
-            badge.ToolTip = UiText.Format("AnchorChainDLLMod", (directory.DllFrameworkMissing ? UiText.Text("TheGameHasNotDetectedTheAnchorChainFramework") : ""));
+            // Sea Power checks for the legacy preloader, which Keel supersedes.
+            badge.ToolTip = UiText.Text("DllMod");
             if (badge.Child != null) return;
             try
             {
@@ -38,6 +39,12 @@ namespace ModManagerPlus
                 badge.Visibility = Visibility.Collapsed;
                 Debug.LogWarning("[ModManagerPlus] Could not display Anchor Chain logo: " + ex.Message);
             }
+        }
+
+        internal static void Shutdown()
+        {
+            if (_texture != null) UnityEngine.Object.Destroy(_texture);
+            _texture = null;
         }
 
         private static Texture2D LoadTexture()

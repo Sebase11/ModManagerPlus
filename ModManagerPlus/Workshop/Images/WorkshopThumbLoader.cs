@@ -4,7 +4,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using UnityEngine;
 using Task = System.Threading.Tasks.Task;
 using Path = System.IO.Path;
@@ -35,8 +34,14 @@ namespace ModManagerPlus
             }
         }
 
+        internal static void Shutdown()
+        {
+            if (_instance != null) Destroy(_instance.gameObject);
+            _instance = null;
+        }
+
         private static string ThumbnailCacheFolder => Path.Combine(
-            Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty,
+            ModLocationResolver.PluginFolder,
             "ui",
             "workshop_thumbnails");
 

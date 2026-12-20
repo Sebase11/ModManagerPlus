@@ -29,6 +29,12 @@ namespace ModManagerPlus
             }
         }
 
+        internal static void Shutdown()
+        {
+            if (_instance != null) Destroy(_instance.gameObject);
+            _instance = null;
+        }
+
         public WorkshopInfoRequest Load(ulong id, Action<WorkshopInfo?, string> completed)
         {
             var request = new WorkshopInfoRequest();

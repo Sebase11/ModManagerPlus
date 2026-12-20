@@ -182,19 +182,6 @@ namespace ModManagerPlus
             };
             options.Items.Add(alwaysEnabledItem);
 
-            MenuItem ignoreCompatibilityItem = new MenuItem();
-            ignoreCompatibilityItem.Header = UiText.Text("AutomaticallyIgnoreCompatibilityWarnings");
-            ignoreCompatibilityItem.ToolTip =
-                UiText.Text("SkipTheStartupWarningForEnabledModsThatDo");
-            ignoreCompatibilityItem.IsCheckable = true;
-            ignoreCompatibilityItem.IsChecked = ModManagerPlus.autoIgnoreCompatibilityWarnings;
-            ignoreCompatibilityItem.Click += (s, e) =>
-            {
-                ModManagerPlus.autoIgnoreCompatibilityWarnings = ignoreCompatibilityItem.IsChecked;
-                ModConfiguration.SaveOption("autoIgnoreCompatibilityWarnings", ModManagerPlus.autoIgnoreCompatibilityWarnings);
-            };
-            options.Items.Add(ignoreCompatibilityItem);
-
             menu.Items.Add(options);
             buttonFrame.Child = menu;
             return buttonFrame;

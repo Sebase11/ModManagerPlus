@@ -8,6 +8,12 @@ namespace ModManagerPlus
     {
         private static LanguageResourceHandler? _handler;
 
+        internal static void Shutdown()
+        {
+            if (_handler != null) _handler.LanguageChanged -= Refresh;
+            _handler = null;
+        }
+
         // Call on the Unity/UI thread. Do not scan StreamingAssets or assume a local mod path.
         public static void Initialize()
         {

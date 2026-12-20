@@ -1,46 +1,60 @@
-using AnchorChain;
+using BepInEx;
 using HarmonyLib;
 using SeaPower;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 namespace ModManagerPlus
 {
-    [ACPlugin("sebase11.ModManagerPlus", "ModManagerPlus", "0.1.0")]
-    public class ModManagerPlus : IAnchorChainMod
+    [BepInPlugin(PluginId, "ModManagerPlus", "0.2.0")]
+    public sealed class ModManagerPlus : BaseUnityPlugin
     {
-        public static string HarmonyName => "sebase11.modmanagerplus.harmony";
+        private const string PluginId = "sebase11.ModManagerPlus";
+        public static string HarmonyName => PluginId;
+        private Harmony? _harmony;
         public static Dictionary<string, object> assets = new Dictionary<string, object>();
         public static bool assetsLoaded = false;
         public static bool alwaysActive = false;
-        public static bool autoIgnoreCompatibilityWarnings = false;
 
-        public void TriggerEntryPoint()
+        // Keel selects enabled plugins before Awake. The game's directory list
+        // need not be ready yet and must not veto an already selected plugin.
+        private void Awake()
         {
+            _harmony = new Harmony(HarmonyName);
             try
             {
-                SearchDirectory? owner = FindRunningMod(Singleton<FileManager>.Instance.Directories);
-                if (owner == null)
-                {
-                    Debug.LogWarning("[ModManagerPlus] Running DLL is outside the game's registered mod directories.");
-                    return;
-                }
-                if (!IsEnabledInSettings(owner.DirectoryInfo.Name, owner.IsSteam ? (ulong)owner.steamId : 0UL)) return;
-                LoadOptions();
-                GameLocalization.Initialize();
-                new Harmony(HarmonyName).PatchAll();
-                Debug.Log("[ModManagerPlus] Harmony patches applied.");
+                _harmony.PatchAll(typeof(ModManagerPlus).Assembly);
             }
-            catch (Exception ex)
+            catch
             {
-                Debug.LogError("[ModManagerPlus] Initialization failed: " + ex);
+                _harmony.UnpatchSelf();
+                _harmony = null;
+                throw; // Let Keel record the failed start.
+            }
+            Logger.LogInfo("ModManager+ initialized from " + ModLocationResolver.PluginPath);
+        }
+
+        private void OnDestroy()
+        {
+            _harmony?.UnpatchSelf();
+            try
+            {
+                ModMenuPatch.Shutdown();
+            }
+            finally
+            {
+                GameLocalization.Shutdown();
+                WorkshopThumbLoader.Shutdown();
+                WorkshopInfoLoader.Shutdown();
+                AnchorChainBadge.Shutdown();
+                assets.Clear();
+                assetsLoaded = false;
             }
         }
 
         internal static SearchDirectory? FindRunningMod(IEnumerable<SearchDirectory> directories) =>
-            ModLocationResolver.FindOwner(typeof(ModManagerPlus).Assembly.Location,
+            ModLocationResolver.FindOwner(ModLocationResolver.PluginPath,
                 directories.Where(d => d.IsEnabled), d => d.DirectoryInfo?.FullName);
 
         // Keep the earlier public entry points available to other plugins.

@@ -39,7 +39,7 @@ Check(handler.GetTextCalls == values.Count, "Adapter must use native getText for
 Check(UiText.Format("LoadOrder", 3) == "Load order #3", "Escaped hash");
 Check(UiText.Format("ActivatedDependenciesSummary", 2, 1) == "Activated 2 dependencies; 1 newly enabled.", "Escaped semicolon");
 Check(UiText.Format("WorkshopRatingVotes", "3.8", "128") == "3.8 / 5 · 128 votes", "Escaped slash");
-Check(UiText.Text("TheGameHasNotDetectedTheAnchorChainFramework").StartsWith('\n'), "Native newline escaping");
+Check(UiText.Text("SubscribersLoadingVisitorsLoading").Contains('\n'), "Native newline escaping");
 Check(UiText.Format("CouldNotBeAdded", 2).StartsWith(' '), "Leading whitespace must survive native trim");
 Check(UiText.Text("PresetINIFileFilter") + "\0*.ini\0\0" == "Preset INI files (*.ini)\0*.ini\0\0", "Windows filter delimiters");
 
@@ -76,7 +76,8 @@ foreach (string file in sources)
 }
 Check(values.Keys.All(k => usedKeys.Contains(k) || k.StartsWith("Tag")), "Unused catalogue keys: " +
     string.Join(", ", values.Keys.Where(k => !usedKeys.Contains(k) && !k.StartsWith("Tag"))));
-Check(!values.ContainsKey("DLLViewer") && values.ContainsKey("AnchorChainDLLMod"), "Only the native AC badge remains");
+Check(!values.ContainsKey("DLLViewer") && values.ContainsKey("DllMod") &&
+    !values.ContainsKey("TheGameHasNotDetectedTheAnchorChainFramework"), "Native DLL badge must not require Anchor Chain");
 
 foreach (string code in new[] { "en", "de", "cn", "fr", "es" })
 {
@@ -158,4 +159,9 @@ handler.ChangeLanguage(Native(("Close", "Old handler")));
 Check(UiText.Text("Close") == "Fermer", "Old handler unsubscribed");
 replacement.ChangeLanguage(null);
 Check(UiText.Text("Close") == "Close", "Uninitialized replacement resets to fallback");
+GameLocalization.Shutdown();
+replacement.ChangeLanguage(Native(("Close", "Fermer")));
+Check(UiText.Text("Close") == "Close", "Plugin shutdown releases the game's language event");
+GameLocalization.Initialize();
+Check(UiText.Text("Close") == "Fermer", "Plugin reload restores translations");
 Console.WriteLine($"PASS: {checks} localization/catalogue checks (fake native API; no in-game rendering).");
